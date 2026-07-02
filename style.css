@@ -1,1561 +1,1080 @@
-/*==================================
- SKYLINE NEXUS CONSTRUCTION V4
- Premium Corporate Theme
-===================================*/
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-html{
-    scroll-behavior:smooth;
-}
+<title>Skyline Nexus Construction | Building India's Future</title>
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:#f7f9fc;
-    color:#222;
-    line-height:1.7;
-    overflow-x:hidden;
-}
+<meta name="description"
+content="Skyline Nexus Construction provides residential, commercial, industrial, renovation, interior, road and infrastructure construction services across India.">
 
-/*==============================
-Variables
-===============================*/
+<meta name="keywords"
+content="Construction Company, Skyline Nexus Construction, Civil Contractor, Building Contractor, Residential Construction, Commercial Construction, Interior Design">
 
-:root{
+<meta name="author" content="Skyline Nexus Construction">
 
-    --primary:#f58220;
-    --primary-dark:#d86b0d;
+<meta property="og:title" content="Skyline Nexus Construction">
+<meta property="og:description"
+content="Premium Construction Company delivering quality infrastructure and engineering solutions.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
 
-    --secondary:#274c77;
-    --secondary-dark:#1c3655;
+<link rel="icon" href="logo.png">
 
-    --white:#ffffff;
-    --black:#111111;
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    --gray:#666;
-    --light:#f4f7fa;
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    --shadow:0 12px 35px rgba(0,0,0,.12);
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-    --radius:14px;
+<link rel="stylesheet" href="style.css">
 
-}
+</head>
 
-/*==============================*/
+<body>
 
-img{
+<!-- Loader -->
 
-    max-width:100%;
-    display:block;
+<div id="loader">
 
-}
+<div class="loader-box">
 
-a{
+<div class="loader-circle"></div>
 
-    text-decoration:none;
-    color:inherit;
+<h2>Skyline Nexus Construction</h2>
 
-}
+<p>Building Your Dream...</p>
 
-ul{
+</div>
 
-    list-style:none;
+</div>
 
-}
+<!-- Header -->
 
-.container{
+<header>
 
-    width:90%;
-    max-width:1200px;
-    margin:auto;
+<div class="container nav-container">
 
-}
+<a href="#" class="logo">
 
-.section{
+<img src="logo.png" alt="Skyline Nexus Construction">
 
-    padding:90px 0;
+<span>Skyline Nexus Construction</span>
 
-}
+</a>
 
-.section-title{
+<nav>
 
-    text-align:center;
-    margin-bottom:60px;
+<ul id="menu">
 
-}
+<li><a href="#home">Home</a></li>
 
-.section-title h5{
+<li><a href="#about">About</a></li>
 
-    color:var(--primary);
-    font-size:18px;
-    margin-bottom:10px;
-    font-weight:600;
+<li><a href="#services">Services</a></li>
 
-}
+<li><a href="#projects">Projects</a></li>
 
-.section-title h2{
+<li><a href="#why">Why Us</a></li>
 
-    font-size:40px;
-    color:var(--secondary);
-    margin-bottom:15px;
+<li><a href="#contact">Contact</a></li>
 
-}
+</ul>
 
-.section-title p{
+</nav>
 
-    color:var(--gray);
-    max-width:700px;
-    margin:auto;
+<div class="menu-btn">
 
-}
+<i class="fas fa-bars"></i>
 
-/*==============================
-Loader
-===============================*/
+</div>
 
-#loader{
+</div>
 
-    position:fixed;
-    inset:0;
-    background:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:99999;
+</header>
 
-}
+<!-- Hero -->
 
-.loader-box{
+<section class="hero" id="home">
 
-    text-align:center;
+<div class="overlay"></div>
 
-}
+<div class="container hero-content">
 
-.loader-circle{
+<div class="hero-left">
 
-    width:70px;
-    height:70px;
+<h4>Premium Engineering & Construction</h4>
 
-    border:6px solid #eee;
-    border-top:6px solid var(--primary);
+<h1>
 
-    border-radius:50%;
+Building Tomorrow's
 
-    margin:auto;
-    margin-bottom:20px;
+<span>Infrastructure Today</span>
 
-    animation:spin 1s linear infinite;
+</h1>
 
-}
+<p>
 
-.loader-box h2{
+Skyline Nexus Construction delivers premium residential,
 
-    color:var(--secondary);
+commercial, industrial and infrastructure projects with
 
-}
+modern engineering, exceptional craftsmanship and
 
-.loader-box p{
+complete client satisfaction.
 
-    color:var(--gray);
+</p>
 
-}
+<div class="hero-buttons">
 
-@keyframes spin{
+<a href="#contact" class="btn">
 
-    100%{
+Request Quote
 
-        transform:rotate(360deg);
+</a>
 
-    }
+<a href="tel:+916394696080" class="btn btn-outline">
 
-}
+Call Now
 
-/*==============================
-Header
-===============================*/
+</a>
 
-/*==============================
-HEADER V5
-==============================*/
+</div>
 
-header{
+</div>
 
-    position:fixed;
+<div class="hero-card">
 
-    top:0;
+<h3>Quick Quotation</h3>
 
-    left:0;
+<form id="quoteForm">
 
-    width:100%;
+<div class="input-box">
 
-    z-index:9999;
+<input type="text" name="name" placeholder="Your Name" required>
 
-    transition:.4s;
+</div>
 
-    background:transparent;
+<div class="input-box">
 
-}
+<input type="email" name="email" placeholder="Email Address" required>
 
-header.scrolled{
+</div>
 
-    background:#fff;
+<div class="input-box">
 
-    box-shadow:0 10px 35px rgba(0,0,0,.12);
+<input type="tel" name="phone" placeholder="Mobile Number" required>
 
-}
+</div>
 
-.nav-container{
+<div class="input-box">
 
-    height:90px;
+<select name="service" required>
 
-    display:flex;
+<option value="">Select Service</option>
 
-    justify-content:space-between;
+<option>Residential Construction</option>
 
-    align-items:center;
+<option>Commercial Construction</option>
 
-}
+<option>Industrial Construction</option>
 
-.logo{
+<option>Interior Design</option>
 
-    display:flex;
+<option>Renovation</option>
 
-    align-items:center;
+<option>Road Construction</option>
 
-    gap:12px;
+<option>Architecture Planning</option>
 
-}
+<option>Project Management</option>
 
-.logo img{
+</select>
 
-    width:55px;
+</div>
 
-}
+<div class="input-box">
 
-.logo-text h2{
+<textarea
 
-    color:#fff;
+name="message"
 
-    font-size:24px;
+rows="4"
 
-}
+placeholder="Project Details"
 
-.logo-text span{
+required></textarea>
 
-    color:#f58220;
+</div>
 
-    font-size:14px;
+<button type="submit" class="btn">
 
-    letter-spacing:2px;
+Get Free Estimate
 
-}
+</button>
 
-header.scrolled .logo-text h2{
+</form>
 
-    color:#163b67;
+</div>
 
-}
+</div>
 
-nav ul{
+</section>
 
-    display:flex;
+<!-- Stats -->
 
-    gap:35px;
+<section class="stats">
 
-}
+<div class="container stats-grid">
 
-nav ul li{
+<div class="stat">
 
-    list-style:none;
+<h2 class="counter" data-target="250">0</h2>
 
-}
+<p>Projects Completed</p>
 
-nav ul li a{
+</div>
 
-    color:#fff;
+<div class="stat">
 
-    font-weight:600;
+<h2 class="counter" data-target="150">0</h2>
 
-    transition:.3s;
+<p>Happy Clients</p>
 
-}
+</div>
 
-header.scrolled nav ul li a{
+<div class="stat">
 
-    color:#163b67;
+<h2 class="counter" data-target="50">0</h2>
 
-}
+<p>Expert Engineers</p>
 
-nav ul li a:hover{
+</div>
 
-    color:#f58220;
+<div class="stat">
 
-}
+<h2 class="counter" data-target="12">0</h2>
 
-.nav-right{
+<p>Years Experience</p>
 
-    display:flex;
+</div>
 
-    align-items:center;
+</div>
 
-    gap:20px;
+</section>
 
-}
+<!-- About -->
 
-.call-btn{
+<section class="about section" id="about">
 
-    background:#f58220;
+<div class="container grid-2">
 
-    color:#fff;
+<div class="about-image">
 
-    padding:12px 24px;
+<img src="hero-bg.jpg.png" alt="Construction">
 
-    border-radius:50px;
+</div>
 
-    font-weight:600;
+<div class="about-content">
 
-    transition:.3s;
+<h5>About Skyline Nexus Construction</h5>
 
-}
+<h2>
 
-.call-btn:hover{
+Engineering Excellence,
 
-    transform:translateY(-3px);
+Delivering Quality.
 
-}
+</h2>
 
-.menu-btn{
+<p>
 
-    display:none;
+Skyline Nexus Construction is committed to delivering
 
-    color:#fff;
+world-class engineering and construction solutions with
 
-    font-size:32px;
+quality, innovation and transparency.
 
-    cursor:pointer;
+</p>
 
-}
+<p>
 
-header.scrolled .menu-btn{
+We specialize in residential, commercial,
 
-    color:#163b67;
+industrial, infrastructure, renovation and turnkey
 
-}
-/*==============================
-Hero
-===============================*/
-.hero{
+construction projects using modern technology and
 
-    position:relative;
+industry best practices.
 
-    min-height:100vh;
+</p>
 
-    display:flex;
+<div class="features">
 
-    align-items:center;
+<div>
 
-    background:
+<i class="fas fa-check-circle"></i>
 
-    linear-gradient(rgba(8,18,32,.72),
-    rgba(8,18,32,.72)),
+Premium Quality
 
-    url(hero-bg.jpg.png);
+</div>
 
-    background-size:cover;
+<div>
 
-    background-position:center;
+<i class="fas fa-check-circle"></i>
 
-    background-repeat:no-repeat;
+Experienced Team
 
-}
+</div>
 
-.hero-overlay{
+<div>
 
-    position:absolute;
+<i class="fas fa-check-circle"></i>
 
-    inset:0;
+Timely Delivery
 
-    background:transparent;
+</div>
 
-}
+<div>
 
-.hero-wrapper{
+<i class="fas fa-check-circle"></i>
 
-    position:relative;
+Affordable Pricing
 
-    z-index:2;
+</div>
 
-    display:grid;
+</div>
 
-    grid-template-columns:1.2fr .8fr;
+<a href="#contact" class="btn">
 
-    gap:70px;
+Get Consultation
 
-    align-items:center;
+</a>
 
-}
+</div>
 
-.hero-tag{
+</div>
 
-    display:inline-block;
+</section>
 
-    padding:8px 20px;
+<!-- Services -->
 
-    background:rgba(255,255,255,.12);
+<section class="services section" id="services">
 
-    color:#fff;
+<div class="container">
 
-    border-radius:50px;
+<div class="section-title">
 
-    margin-bottom:25px;
+<h5>Our Services</h5>
 
-    backdrop-filter:blur(8px);
+<h2>Professional Construction Services</h2>
 
-}
+<p>
 
-.hero-left h1{
+Complete engineering and construction solutions for every project.
 
-    font-size:70px;
+</p>
 
-    color:#fff;
+</div>
 
-    line-height:1.1;
+<div class="services-grid">
 
-    margin-bottom:25px;
+<div class="service-card">
 
-}
+<i class="fas fa-building"></i>
 
-.hero-left h1 span{
+<h3>Residential Construction</h3>
 
-    color:#f58220;
+<p>
 
-}
+Premium homes built with quality materials and modern engineering.
 
-.hero-left p{
+</p>
 
-    color:#f2f2f2;
+</div>
 
-    font-size:18px;
+<div class="service-card">
 
-    max-width:650px;
+<i class="fas fa-city"></i>
 
-    margin-bottom:35px;
+<h3>Commercial Projects</h3>
 
-}
+<p>
 
-.hero-card{
+Office buildings, malls and commercial complexes.
 
-    background:rgba(20,28,40,.82);
+</p>
 
-    border:1px solid rgba(255,255,255,.12);
+</div>
 
-    backdrop-filter:blur(12px);
+<div class="service-card">
 
-    border-radius:20px;
+<i class="fas fa-industry"></i>
 
-    padding:40px;
+<h3>Industrial Construction</h3>
 
-    box-shadow:0 25px 60px rgba(0,0,0,.35);
+<p>
 
-}
+Factories, warehouses and industrial infrastructure.
 
-.hero-card h2{
+</p>
 
-    color:#fff;
+</div>
+<div class="service-card">
 
-    margin-bottom:10px;
+    <i class="fas fa-paint-roller"></i>
 
-}
+    <h3>Interior Design</h3>
 
-.hero-card p{
+    <p>
+        Elegant interior solutions for homes, offices,
+        hotels and commercial spaces.
+    </p>
 
-    color:#ddd;
+</div>
 
-    margin-bottom:25px;
+<div class="service-card">
 
-}
+    <i class="fas fa-hammer"></i>
 
-.hero-card input,
-.hero-card select,
-.hero-card textarea{
+    <h3>Renovation</h3>
 
-    width:100%;
+    <p>
+        Modern renovation and remodeling services that
+        enhance property value.
+    </p>
 
-    padding:15px;
+</div>
 
-    margin-bottom:18px;
+<div class="service-card">
 
-    border:none;
+    <i class="fas fa-road"></i>
 
-    border-radius:10px;
+    <h3>Infrastructure</h3>
 
-    outline:none;
+    <p>
+        Roads, drainage systems, public works and
+        infrastructure development.
+    </p>
 
-}
+</div>
 
-.hero-card button{
+</div>
 
-    width:100%;
+</div>
 
-}
+</section>
 
-/*==============================
-Buttons
-===============================*/
+<!-- WHY CHOOSE US -->
 
-.btn{
+<section class="why section" id="why">
 
-    display:inline-block;
+<div class="container">
 
-    padding:14px 34px;
+<div class="section-title">
 
-    background:var(--primary);
+<h5>Why Choose Us</h5>
 
-    color:#fff;
+<h2>Building Trust Through Excellence</h2>
 
-    border-radius:50px;
+</div>
 
-    transition:.35s;
+<div class="why-grid">
 
-    border:none;
+<div class="why-box">
 
-    cursor:pointer;
+<i class="fas fa-medal"></i>
 
-    font-weight:600;
+<h3>Premium Quality</h3>
 
-    box-shadow:var(--shadow);
+<p>
 
-}
+Every project follows strict quality standards and
+modern engineering practices.
 
-.btn:hover{
+</p>
 
-    background:var(--primary-dark);
+</div>
 
-    transform:translateY(-3px);
+<div class="why-box">
 
-}
+<i class="fas fa-user-tie"></i>
 
-.btn-outline{
+<h3>Professional Team</h3>
 
-    background:transparent;
+<p>
 
-    border:2px solid #fff;
+Experienced architects, engineers and skilled
+construction professionals.
 
-}
+</p>
 
-.btn-outline:hover{
+</div>
 
-    background:#fff;
+<div class="why-box">
 
-    color:var(--secondary);
+<i class="fas fa-clock"></i>
 
-}
+<h3>On-Time Delivery</h3>
 
-/*==============================
-Hero Form Card
-===============================*/
+<p>
 
-.hero-card{
+Efficient project planning ensures timely completion
+without compromising quality.
 
-    background:rgba(255,255,255,.95);
+</p>
 
-    padding:35px;
+</div>
 
-    border-radius:18px;
+<div class="why-box">
 
-    box-shadow:var(--shadow);
+<i class="fas fa-shield-alt"></i>
 
-}
+<h3>Safety First</h3>
 
-.hero-card h3{
+<p>
 
-    color:var(--secondary);
+Comprehensive safety procedures and quality inspections
+at every stage.
 
-    margin-bottom:25px;
+</p>
 
-    text-align:center;
+</div>
 
-}
+</div>
 
-.input-box{
+</div>
 
-    margin-bottom:18px;
+</section>
 
-}
+<!-- PROJECTS -->
 
-.input-box input,
-.input-box select,
-.input-box textarea{
+<section class="projects section" id="projects">
 
-    width:100%;
+<div class="container">
 
-    padding:15px;
+<div class="section-title">
 
-    border:1px solid #ddd;
+<h5>Featured Projects</h5>
 
-    border-radius:10px;
+<h2>Our Expertise Across Industries</h2>
 
-    font-family:inherit;
+</div>
 
-    outline:none;
+<div class="project-grid">
 
-    transition:.3s;
+<div class="project-card">
 
-}
+<div class="project-content">
 
-.input-box input:focus,
-.input-box select:focus,
-.input-box textarea:focus{
+<h3>Luxury Residential Villas</h3>
 
-    border-color:var(--primary);
+<p>
 
-    box-shadow:0 0 0 3px rgba(245,130,32,.15);
+Modern luxury villas with premium construction quality
+and elegant architectural design.
 
-}
+</p>
 
-/*==============================
-Stats
-===============================*/
+</div>
 
-.stats{
+</div>
 
-    background:var(--secondary);
+<div class="project-card">
 
-    color:#fff;
+<div class="project-content">
 
-    padding:70px 0;
+<h3>Commercial Complexes</h3>
 
-}
+<p>
 
-.stats-grid{
+Office buildings and commercial infrastructure designed
+for long-term performance.
 
-    display:grid;
+</p>
 
-    grid-template-columns:repeat(4,1fr);
+</div>
 
-    gap:30px;
+</div>
 
-    text-align:center;
+<div class="project-card">
 
-}
+<div class="project-content">
 
-.stat{
+<h3>Industrial Facilities</h3>
 
-    background:rgba(255,255,255,.08);
+<p>
 
-    padding:30px;
+Manufacturing plants, warehouses and industrial
+structures built for durability.
 
-    border-radius:15px;
+</p>
 
-}
+</div>
 
-.stat h2{
+</div>
 
-    color:var(--primary);
+</div>
 
-    font-size:42px;
+</div>
 
-    margin-bottom:10px;
+</section>
 
-}
+<!-- PROCESS -->
 
-.stat p{
+<section class="process section">
 
-    font-size:18px;
+<div class="container">
 
-}
-/*==================================
-ABOUT SECTION
-==================================*/
+<div class="section-title">
 
-.grid-2{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:60px;
-    align-items:center;
-}
+<h5>How We Work</h5>
 
-.about-image img{
-    width:100%;
-    border-radius:18px;
-    box-shadow:var(--shadow);
-}
+<h2>Simple & Professional Process</h2>
 
-.about-content h5{
-    color:var(--primary);
-    font-size:18px;
-    margin-bottom:10px;
-}
+</div>
 
-.about-content h2{
-    font-size:42px;
-    color:var(--secondary);
-    margin-bottom:20px;
-    line-height:1.3;
-}
+<div class="process-grid">
 
-.about-content p{
-    color:var(--gray);
-    margin-bottom:18px;
-}
+<div class="process-box">
 
-.features{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-    margin:30px 0;
-}
+<span>01</span>
 
-.features div{
-    background:#fff;
-    padding:16px;
-    border-radius:12px;
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-    font-weight:600;
-}
+<h3>Consultation</h3>
 
-.features i{
-    color:var(--primary);
-    margin-right:10px;
-}
+<p>
 
-/*==================================
-SERVICES
-==================================*/
+Understanding your project goals and requirements.
 
-.services{
-    background:var(--light);
-}
+</p>
 
-.services-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
-}
+</div>
 
-.service-card{
-    background:#fff;
-    padding:35px 28px;
-    border-radius:18px;
-    text-align:center;
-    transition:.35s;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-}
+<div class="process-box">
 
-.service-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 45px rgba(0,0,0,.15);
-}
+<span>02</span>
 
-.service-card i{
-    width:85px;
-    height:85px;
-    background:var(--primary);
-    color:#fff;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:34px;
-    margin:auto;
-    margin-bottom:25px;
-}
+<h3>Planning</h3>
 
-.service-card h3{
-    color:var(--secondary);
-    margin-bottom:15px;
-    font-size:24px;
-}
+<p>
 
-.service-card p{
-    color:var(--gray);
-}
+Architectural planning, estimation and scheduling.
 
-/*==================================
-WHY US
-==================================*/
+</p>
 
-.why{
-    background:#fff;
-}
+</div>
 
-.why-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:30px;
-}
+<div class="process-box">
 
-.why-box{
-    background:#fff;
-    border-radius:18px;
-    padding:35px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s;
-}
+<span>03</span>
 
-.why-box:hover{
-    transform:translateY(-8px);
-}
+<h3>Construction</h3>
 
-.why-box i{
-    width:80px;
-    height:80px;
-    border-radius:50%;
-    background:var(--secondary);
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:auto;
-    font-size:32px;
-    margin-bottom:20px;
-}
+<p>
 
-.why-box h3{
-    color:var(--secondary);
-    margin-bottom:15px;
-}
+Execution with quality control and expert supervision.
 
-.why-box p{
-    color:var(--gray);
-}
+</p>
 
-/*==================================
-PROJECTS
-==================================*/
+</div>
 
-.projects{
-    background:var(--light);
-}
+<div class="process-box">
 
-.project-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
+<span>04</span>
 
-.project-card{
-    position:relative;
-    height:300px;
-    overflow:hidden;
-    border-radius:18px;
-    background:linear-gradient(rgba(20,40,70,.75),
-    rgba(20,40,70,.75)),
-    url(hero-bg.png);
-    background-size:cover;
-    background-position:center;
-    transition:.4s;
-}
+<h3>Delivery</h3>
 
-.project-card:hover{
-    transform:scale(1.03);
-}
+<p>
 
-.project-content{
-    position:absolute;
-    bottom:0;
-    width:100%;
-    padding:30px;
-    color:#fff;
-}
+Timely project completion with client satisfaction.
 
-.project-content h3{
-    margin-bottom:12px;
-    color:#fff;
-}
+</p>
 
-.project-content p{
-    color:#ddd;
-}
+</div>
 
-/*==================================
-PROCESS
-==================================*/
+</div>
 
-.process{
-    background:#fff;
-}
+</div>
 
-.process-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:30px;
-}
+</section>
 
-.process-box{
-    text-align:center;
-    background:#fff;
-    border-radius:18px;
-    padding:35px 25px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    position:relative;
-    transition:.35s;
-}
+<!-- TESTIMONIALS -->
 
-.process-box:hover{
-    transform:translateY(-10px);
-}
+<section class="testimonials section">
 
-.process-box span{
-    width:70px;
-    height:70px;
-    background:var(--primary);
-    color:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    font-size:24px;
-    font-weight:700;
-    margin:auto;
-    margin-bottom:20px;
-}
+<div class="container">
 
-.process-box h3{
-    color:var(--secondary);
-    margin-bottom:15px;
-}
+<div class="section-title">
 
-.process-box p{
-    color:var(--gray);
-}
+<h5>Testimonials</h5>
 
-/*==================================
-TESTIMONIALS
-==================================*/
+<h2>What Our Clients Say</h2>
 
-.testimonials{
-    background:var(--light);
-}
+</div>
 
-.testimonial-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
+<div class="testimonial-grid">
 
-.testimonial-card{
-    background:#fff;
-    padding:35px;
-    border-radius:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    position:relative;
-}
+<div class="testimonial-card">
 
-.testimonial-card::before{
-    content:"★★★★★";
-    display:block;
-    color:gold;
-    font-size:22px;
-    margin-bottom:15px;
-}
+<p>
 
-.testimonial-card p{
-    color:var(--gray);
-    margin-bottom:20px;
-    font-style:italic;
-}
+"The Skyline Nexus team completed our residential
+project with exceptional professionalism and quality."
 
-.testimonial-card h4{
-    color:var(--secondary);
-}
+</p>
 
-/*==================================
-FAQ
-==================================*/
+<h4>- Happy Client</h4>
 
-.faq{
-    background:#fff;
-}
+</div>
 
-.faq-item{
-    background:#fff;
-    margin-bottom:20px;
-    padding:25px;
-    border-left:5px solid var(--primary);
-    border-radius:10px;
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
-}
+<div class="testimonial-card">
 
-.faq-item h3{
-    color:var(--secondary);
-    margin-bottom:12px;
-}
+<p>
 
-.faq-item p{
-    color:var(--gray);
-}
-/*==================================
-CONTACT SECTION
-==================================*/
+"Outstanding project management, timely delivery and
+excellent workmanship."
 
-.contact{
-    background:var(--light);
-}
+</p>
 
-.contact-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:50px;
-    align-items:flex-start;
-}
+<h4>- Business Owner</h4>
 
-.contact-info h5{
-    color:var(--primary);
-    margin-bottom:10px;
-}
+</div>
 
-.contact-info h2{
-    font-size:40px;
-    color:var(--secondary);
-    margin-bottom:20px;
-}
+<div class="testimonial-card">
 
-.contact-info p{
-    color:var(--gray);
-}
+<p>
 
-.info-box{
-    display:flex;
-    align-items:flex-start;
-    gap:18px;
-    margin:25px 0;
-}
+"Highly recommended for commercial construction
+projects."
 
-.info-box i{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    background:var(--primary);
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:22px;
-}
+</p>
 
-.contact-form{
-    background:#fff;
-    padding:35px;
-    border-radius:18px;
-    box-shadow:var(--shadow);
-}
+<h4>- Property Developer</h4>
 
-.contact-form h3{
-    color:var(--secondary);
-    margin-bottom:25px;
-}
+</div>
 
-.contact-form input,
-.contact-form textarea,
-.contact-form select{
-    width:100%;
-    margin-bottom:18px;
-    padding:15px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    font-family:inherit;
-    outline:none;
-    transition:.3s;
-}
+</div>
 
-.contact-form input:focus,
-.contact-form textarea:focus,
-.contact-form select:focus{
-    border-color:var(--primary);
-}
+</div>
 
-/*==================================
-FOOTER
-==================================*/
+</section>
 
-footer{
-    background:var(--secondary);
-    color:#fff;
-    padding:70px 0 20px;
-}
+<!-- FAQ -->
 
-.footer-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:40px;
-}
+<section class="faq section">
 
-footer h3{
-    margin-bottom:20px;
-    color:#fff;
-}
+<div class="container">
 
-footer p,
-footer li{
-    color:#ddd;
-    margin-bottom:12px;
-}
+<div class="section-title">
 
-footer ul li a{
-    transition:.3s;
-}
+<h5>Frequently Asked Questions</h5>
 
-footer ul li a:hover{
-    color:var(--primary);
-}
+<h2>Need More Information?</h2>
 
-.copyright{
-    border-top:1px solid rgba(255,255,255,.15);
-    margin-top:40px;
-    padding-top:20px;
-    text-align:center;
-    color:#ddd;
-}
+</div>
 
-/*==================================
-FLOATING BUTTONS
-==================================*/
+<div class="faq-item">
 
-.floating-call,
-.floating-whatsapp,
-#topBtn{
+<h3>What construction services do you provide?</h3>
 
-    position:fixed;
-    width:58px;
-    height:58px;
+<p>
 
-    border-radius:50%;
+Residential, commercial, industrial, renovation,
+interior and infrastructure construction.
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+</p>
 
-    color:#fff;
+</div>
 
-    font-size:22px;
+<div class="faq-item">
 
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
+<h3>Do you provide free quotations?</h3>
 
-    transition:.3s;
+<p>
 
-    z-index:999;
+Yes. Contact us anytime for a free consultation and
+project estimate.
 
-}
+</p>
 
-.floating-call{
+</div>
 
-    left:20px;
-    bottom:20px;
+<div class="faq-item">
 
-    background:var(--secondary);
+<h3>Do you undertake turnkey projects?</h3>
 
-}
+<p>
 
-.floating-whatsapp{
+Yes, we provide complete turnkey construction solutions.
 
-    right:20px;
-    bottom:20px;
+</p>
 
-    background:#25D366;
+</div>
 
-}
+</div>
 
-#topBtn{
+</section>
+<!-- Contact Section -->
 
-    right:20px;
-    bottom:95px;
+<section class="contact section" id="contact">
 
-    background:var(--primary);
+    <div class="container contact-grid">
 
-    border:none;
+        <div class="contact-info">
 
-    cursor:pointer;
+            <h5>Contact Us</h5>
 
-    display:none;
+            <h2>Let's Build Your Dream Project</h2>
 
-}
+            <p>
+                Get in touch with Skyline Nexus Construction for residential,
+                commercial, industrial and infrastructure projects.
+            </p>
 
-.floating-call:hover,
-.floating-whatsapp:hover,
-#topBtn:hover{
+            <div class="info-box">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h4>Call</h4>
+                    <p><a href="tel:+916394696080">+91 6394696080</a></p>
+                </div>
+            </div>
 
-    transform:translateY(-5px);
+            <div class="info-box">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/916394696080">+91 6394696080</a></p>
+                </div>
+            </div>
 
-}
+            <div class="info-box">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p>
+                        <a href="mailto:skylinenexusconstruction@gmail.com">
+                            skylinenexusconstruction@gmail.com
+                        </a>
+                    </p>
+                </div>
+            </div>
 
-/*==================================
-POPUP
-==================================*/
+            <div class="info-box">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                    <h4>Address</h4>
+                    <p>
+                        1318A Village & Post Bara,<br>
+                        East Side Gos Bagh,<br>
+                        Ghazipur, Uttar Pradesh - 232325
+                    </p>
+                </div>
+            </div>
 
-.popup{
+            <div class="info-box">
+                <i class="fas fa-file-invoice"></i>
+                <div>
+                    <h4>GSTIN</h4>
+                    <p>09NUNPK4523A1ZG</p>
+                </div>
+            </div>
 
-    position:fixed;
-    inset:0;
+        </div>
 
-    background:rgba(0,0,0,.65);
+        <div class="contact-form">
 
-    display:none;
+            <h3>Request a Free Quote</h3>
 
-    justify-content:center;
-    align-items:center;
+            <form id="contactForm">
 
-    z-index:9999;
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    required>
 
-}
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required>
 
-.popup-content{
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Mobile Number"
+                    required>
 
-    width:90%;
-    max-width:420px;
+                <select
+                    name="service"
+                    required>
 
-    background:#fff;
+                    <option value="">Select Service</option>
+                    <option>Residential Construction</option>
+                    <option>Commercial Construction</option>
+                    <option>Industrial Construction</option>
+                    <option>Interior Design</option>
+                    <option>Renovation</option>
+                    <option>Infrastructure</option>
 
-    padding:40px;
+                </select>
 
-    border-radius:18px;
+                <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="Project Details"
+                    required></textarea>
 
-    text-align:center;
+                <button
+                    class="btn"
+                    type="submit">
 
-    animation:popup .35s ease;
+                    Submit Enquiry
 
-}
+                </button>
 
-.popup-content i{
+            </form>
 
-    font-size:70px;
+        </div>
 
-    color:#27ae60;
+    </div>
 
-    margin-bottom:20px;
+</section>
 
-}
+<!-- Footer -->
 
-.popup-content h2{
+<footer>
 
-    color:var(--secondary);
+    <div class="container footer-grid">
 
-    margin-bottom:10px;
+        <div>
 
-}
+            <h3>Skyline Nexus Construction</h3>
 
-.popup-content p{
+            <p>
 
-    color:var(--gray);
+                Premium engineering and construction company
+                delivering residential, commercial,
+                industrial and infrastructure projects with
+                innovation, quality and trust.
 
-    margin-bottom:25px;
+            </p>
 
-}
+        </div>
 
-@keyframes popup{
+        <div>
 
-    from{
+            <h3>Quick Links</h3>
 
-        transform:scale(.7);
-        opacity:0;
+            <ul>
 
-    }
+                <li><a href="#home">Home</a></li>
 
-    to{
+                <li><a href="#about">About</a></li>
 
-        transform:scale(1);
-        opacity:1;
+                <li><a href="#services">Services</a></li>
 
-    }
+                <li><a href="#projects">Projects</a></li>
 
-}
+                <li><a href="#contact">Contact</a></li>
 
-/*==================================
-SCROLL ANIMATION
-==================================*/
+            </ul>
 
-.reveal{
+        </div>
 
-    opacity:0;
+        <div>
 
-    transform:translateY(60px);
+            <h3>Contact</h3>
 
-    transition:all .8s ease;
+            <p>📞 +91 6394696080</p>
 
-}
+            <p>✉ skylinenexusconstruction@gmail.com</p>
 
-.reveal.active{
+            <p>
 
-    opacity:1;
+                Ghazipur,
+                Uttar Pradesh,
+                India
 
-    transform:translateY(0);
+            </p>
 
-}
+        </div>
 
-/*==================================
-RESPONSIVE
-==================================*/
+    </div>
 
-@media(max-width:992px){
+    <div class="copyright">
 
-.hero-content,
-.grid-2,
-.contact-grid{
+        © 2026 Skyline Nexus Construction.
+        All Rights Reserved.
 
-    grid-template-columns:1fr;
+    </div>
 
-}
+</footer>
 
-.hero{
+<!-- Floating Buttons -->
 
-    padding:130px 0 80px;
+<a
+href="tel:+916394696080"
+class="floating-call"
+title="Call">
 
-}
+<i class="fas fa-phone"></i>
 
-.hero-left{
+</a>
 
-    text-align:center;
+<a
+href="https://wa.me/916394696080"
+class="floating-whatsapp"
+target="_blank"
+title="WhatsApp">
 
-}
+<i class="fab fa-whatsapp"></i>
 
-.hero-buttons{
+</a>
 
-    justify-content:center;
+<button
+id="topBtn"
+title="Back To Top">
 
-}
+<i class="fas fa-arrow-up"></i>
 
-.stats-grid{
+</button>
 
-    grid-template-columns:repeat(2,1fr);
+<!-- Thank You Popup -->
 
-}
+<div id="thankYouPopup" class="popup">
 
-.section-title h2{
+    <div class="popup-content">
 
-    font-size:34px;
+        <i class="fas fa-circle-check"></i>
 
-}
+        <h2>Thank You!</h2>
 
-.about-content h2,
-.contact-info h2{
+        <p>
 
-    font-size:34px;
+            Your enquiry has been submitted successfully.
+            Our team will contact you shortly.
 
-}
+        </p>
 
-}
+        <button
+        id="closePopup"
+        class="btn">
 
-@media(max-width:768px){
+            Close
 
-.menu-btn{
+        </button>
 
-    display:block;
+    </div>
 
-}
+</div>
 
-nav{
+<script src="script.js"></script>
 
-    position:absolute;
+</body>
 
-    top:80px;
-    left:-100%;
-
-    width:100%;
-
-    background:#fff;
-
-    transition:.3s;
-
-    box-shadow:0 10px 20px rgba(0,0,0,.1);
-
-}
-
-nav.active{
-
-    left:0;
-
-}
-
-nav ul{
-
-    flex-direction:column;
-
-    padding:30px;
-
-    gap:20px;
-
-}
-
-.hero-left h1{
-
-    font-size:42px;
-
-}
-
-.features{
-
-    grid-template-columns:1fr;
-
-}
-
-.stats-grid{
-
-    grid-template-columns:1fr;
-
-}
-
-.section{
-
-    padding:70px 0;
-
-}
-
-.logo span{
-
-    font-size:18px;
-
-}
-
-}
-
-@media(max-width:576px){
-
-.container{
-
-    width:92%;
-
-}
-
-.hero-left h1{
-
-    font-size:34px;
-
-}
-
-.hero-left h4{
-
-    font-size:18px;
-
-}
-
-.hero-card{
-
-    padding:25px;
-
-}
-
-.section-title h2{
-
-    font-size:28px;
-
-}
-
-.about-content h2,
-.contact-info h2{
-
-    font-size:28px;
-
-}
-
-.btn{
-
-    width:100%;
-    text-align:center;
-
-}
-
-.hero-buttons{
-
-    flex-direction:column;
-
-}
-
-.popup-content{
-
-    padding:30px 20px;
-
-}
-
-}
-/* =========================
-ABOUT SECTION V5
-========================= */
-
-.about-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:70px;
-    align-items:center;
-}
-
-.about-image img{
-    width:100%;
-    border-radius:20px;
-    box-shadow:0 30px 60px rgba(0,0,0,.2);
-}
-
-.section-tag{
-    display:inline-block;
-    padding:10px 24px;
-    background:#f58220;
-    color:#fff;
-    border-radius:30px;
-    margin-bottom:20px;
-    font-size:14px;
-}
-
-.about-content h2{
-    font-size:46px;
-    color:#163b67;
-    margin-bottom:25px;
-}
-
-.about-content p{
-    color:#666;
-    margin-bottom:30px;
-    line-height:1.8;
-}
-
-.about-list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-    margin-bottom:35px;
-    font-weight:600;
-}
-
-.why-us{
-    background:#f7f8fb;
-}
-
-.why-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:30px;
-}
-
-.why-card{
-    background:#fff;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-    transition:.35s;
-    box-shadow:0 15px 35px rgba(0,0,0,.08);
-}
-
-.why-card:hover{
-    transform:translateY(-12px);
-}
-
-.icon{
-    font-size:45px;
-    margin-bottom:20px;
-}
-
-.why-card h3{
-    color:#163b67;
-    margin-bottom:15px;
-}
-
-.why-card p{
-    color:#666;
-}
-
-/*==================================
-END OF FILE
-==================================*/
+</html>
