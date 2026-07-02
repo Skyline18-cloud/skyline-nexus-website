@@ -264,42 +264,36 @@ Hero
 ===============================*/
 
 .hero{
-
-    min-height:100vh;
-
-    background:url("hero-bg.png") center/cover;
-
     position:relative;
-
+    min-height:100vh;
     display:flex;
-
     align-items:center;
+    overflow:hidden;
 
+    background:
+    linear-gradient(rgba(10,20,35,.72), rgba(10,20,35,.72)),
+    url("hero-bg.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
 }
 
 .overlay{
-
-    position:absolute;
-    inset:0;
-
-    background:rgba(20,40,70,.72);
-
+    display:none;
 }
 
 .hero-content{
 
     position:relative;
-
-    display:grid;
-
-    grid-template-columns:1.2fr .8fr;
-
-    gap:60px;
-
-    align-items:center;
-
     z-index:2;
 
+    display:grid;
+    grid-template-columns:1fr 420px;
+
+    gap:70px;
+
+    align-items:center;
 }
 
 .hero-left h4{
