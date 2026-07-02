@@ -5,13 +5,10 @@
 const loader = document.getElementById("loader");
 
 window.addEventListener("load", () => {
-    if (loader) {
-        setTimeout(() => {
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
-            loader.style.display = "none";
-        }, 800);
-    }
+    setTimeout(() => {
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+    }, 800);
 });
 
 /*=========================
@@ -131,43 +128,45 @@ const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", () => {
 
-    if (!topBtn) return;
-
     if (window.scrollY > 400) {
+
         topBtn.style.display = "flex";
+
     } else {
+
         topBtn.style.display = "none";
+
     }
 
 });
-if (topBtn) {
 
-    topBtn.addEventListener("click", () => {
+topBtn.addEventListener("click", () => {
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
 
     });
 
-}
+});
 
 /*=========================
 Sticky Header
 =========================*/
 
-const header=document.querySelector("header");
+const header = document.querySelector("header");
 
-window.addEventListener("scroll",()=>{
+window.addEventListener("scroll", () => {
 
-    if(window.scrollY>80){
+    if (window.scrollY > 50) {
 
-        header.classList.add("scrolled");
+        header.style.boxShadow = "0 10px 25px rgba(0,0,0,.15)";
 
-    }else{
+    } else {
 
-        header.classList.remove("scrolled");
+        header.style.boxShadow = "0 2px 15px rgba(0,0,0,.08)";
 
     }
 
@@ -192,21 +191,17 @@ function hidePopup() {
 
 }
 
-if (popup && closePopup) {
+closePopup.addEventListener("click", hidePopup);
 
-    closePopup.addEventListener("click", hidePopup);
+window.addEventListener("click", e => {
 
-    window.addEventListener("click", e => {
+    if (e.target === popup) {
 
-        if (e.target === popup) {
+        hidePopup();
 
-            hidePopup();
+    }
 
-        }
-
-    });
-
-}
+});
 
 /*=========================
 AJAX Formspree
