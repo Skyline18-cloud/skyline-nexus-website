@@ -5,10 +5,13 @@
 const loader = document.getElementById("loader");
 
 window.addEventListener("load", () => {
-    setTimeout(() => {
-        loader.style.opacity = "0";
-        loader.style.visibility = "hidden";
-    }, 800);
+    if (loader) {
+        setTimeout(() => {
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
+            loader.style.display = "none";
+        }, 800);
+    }
 });
 
 /*=========================
@@ -128,29 +131,27 @@ const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", () => {
 
+    if (!topBtn) return;
+
     if (window.scrollY > 400) {
-
         topBtn.style.display = "flex";
-
     } else {
-
         topBtn.style.display = "none";
-
     }
 
 });
+if (topBtn) {
 
-topBtn.addEventListener("click", () => {
+    topBtn.addEventListener("click", () => {
 
-    window.scrollTo({
-
-        top: 0,
-
-        behavior: "smooth"
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
     });
 
-});
+}
 
 /*=========================
 Sticky Header
@@ -191,17 +192,21 @@ function hidePopup() {
 
 }
 
-closePopup.addEventListener("click", hidePopup);
+if (popup && closePopup) {
 
-window.addEventListener("click", e => {
+    closePopup.addEventListener("click", hidePopup);
 
-    if (e.target === popup) {
+    window.addEventListener("click", e => {
 
-        hidePopup();
+        if (e.target === popup) {
 
-    }
+            hidePopup();
 
-});
+        }
+
+    });
+
+}
 
 /*=========================
 AJAX Formspree
