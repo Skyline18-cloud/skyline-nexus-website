@@ -178,72 +178,153 @@ Loader
 Header
 ===============================*/
 
+/*==============================
+HEADER V5
+==============================*/
+
 header{
 
     position:fixed;
+
     top:0;
+
     left:0;
+
     width:100%;
 
-    background:rgba(255,255,255,.95);
+    z-index:9999;
 
-    backdrop-filter:blur(10px);
+    transition:.4s;
 
-    box-shadow:0 2px 15px rgba(0,0,0,.08);
+    background:transparent;
 
-    z-index:1000;
+}
+
+header.scrolled{
+
+    background:#fff;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.12);
 
 }
 
 .nav-container{
 
+    height:90px;
+
     display:flex;
-    align-items:center;
+
     justify-content:space-between;
 
-    height:80px;
+    align-items:center;
 
 }
 
 .logo{
 
     display:flex;
+
     align-items:center;
+
     gap:12px;
-
-    font-size:22px;
-    font-weight:700;
-
-    color:var(--secondary);
 
 }
 
 .logo img{
 
-    width:48px;
-    height:48px;
+    width:55px;
 
-    object-fit:contain;
+}
+
+.logo-text h2{
+
+    color:#fff;
+
+    font-size:24px;
+
+}
+
+.logo-text span{
+
+    color:#f58220;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+}
+
+header.scrolled .logo-text h2{
+
+    color:#163b67;
 
 }
 
 nav ul{
 
     display:flex;
+
     gap:35px;
+
+}
+
+nav ul li{
+
+    list-style:none;
 
 }
 
 nav ul li a{
 
-    font-weight:500;
+    color:#fff;
+
+    font-weight:600;
+
     transition:.3s;
+
+}
+
+header.scrolled nav ul li a{
+
+    color:#163b67;
 
 }
 
 nav ul li a:hover{
 
-    color:var(--primary);
+    color:#f58220;
+
+}
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.call-btn{
+
+    background:#f58220;
+
+    color:#fff;
+
+    padding:12px 24px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.call-btn:hover{
+
+    transform:translateY(-3px);
 
 }
 
@@ -251,14 +332,19 @@ nav ul li a:hover{
 
     display:none;
 
-    font-size:28px;
+    color:#fff;
+
+    font-size:32px;
 
     cursor:pointer;
 
-    color:var(--secondary);
-
 }
 
+header.scrolled .menu-btn{
+
+    color:#163b67;
+
+}
 /*==============================
 Hero
 ===============================*/
