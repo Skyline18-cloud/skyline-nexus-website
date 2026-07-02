@@ -157,17 +157,17 @@ if (topBtn) {
 Sticky Header
 =========================*/
 
-const header = document.querySelector("header");
+const header=document.querySelector("header");
 
-window.addEventListener("scroll", () => {
+window.addEventListener("scroll",()=>{
 
-    if (window.scrollY > 50) {
+    if(window.scrollY>80){
 
-        header.style.boxShadow = "0 10px 25px rgba(0,0,0,.15)";
+        header.classList.add("scrolled");
 
-    } else {
+    }else{
 
-        header.style.boxShadow = "0 2px 15px rgba(0,0,0,.08)";
+        header.classList.remove("scrolled");
 
     }
 
