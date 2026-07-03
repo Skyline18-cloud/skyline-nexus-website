@@ -309,4 +309,4 @@ window.addEventListener("scroll", () => {
 
 });
 
-console.log("Skyline Nexus Construction V4 Loaded Successfully");
+console.log("Skyline Construction And Earth Movers Loaded Successfully");
