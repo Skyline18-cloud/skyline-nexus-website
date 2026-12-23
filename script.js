@@ -1,312 +1,455 @@
-/*=====================================
- SKYLINE NEXUS CONSTRUCTION V4
-======================================*/
 
-const loader = document.getElementById("loader");
+/* =====================================================
+   SKYLINE NEXUS CONSTRUCTION & EARTHMOVERS
+   MAIN JAVASCRIPT
+   ===================================================== */
 
-window.addEventListener("load", () => {
-    setTimeout(() => {
-        loader.style.opacity = "0";
-        loader.style.visibility = "hidden";
-    }, 800);
-});
+document.addEventListener("DOMContentLoaded", function () {
 
-/*=========================
-Mobile Menu
-=========================*/
+  /* =====================================
+     1. PAGE LOADER
+  ===================================== */
 
-const menuBtn = document.querySelector(".menu-btn");
-const nav = document.querySelector("nav");
+  const pageLoader = document.getElementById("pageLoader");
 
-if (menuBtn) {
-    menuBtn.addEventListener("click", () => {
-        nav.classList.toggle("active");
-    });
-}
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      if (pageLoader) {
+        pageLoader.classList.add("hidden");
+      }
+    }, 500);
+  });
 
-document.querySelectorAll("nav a").forEach(link => {
-    link.addEventListener("click", () => {
-        nav.classList.remove("active");
-    });
-});
+  // Fallback in case the load event has already fired
+  setTimeout(function () {
+    if (pageLoader) {
+      pageLoader.classList.add("hidden");
+    }
+  }, 2500);
 
-/*=========================
-Counter Animation
-=========================*/
 
-const counters = document.querySelectorAll(".counter");
+  /* =====================================
+     2. MOBILE NAVIGATION
+  ===================================== */
 
-const runCounter = () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  const navLinks = document.querySelectorAll(".nav-link");
 
-    counters.forEach(counter => {
-
-        const target = +counter.dataset.target;
-
-        let count = 0;
-
-        const speed = target / 120;
-
-        const update = () => {
-
-            count += speed;
-
-            if (count < target) {
-
-                counter.innerText = Math.floor(count);
-
-                requestAnimationFrame(update);
-
-            } else {
-
-                counter.innerText = target + "+";
-
-            }
-
-        };
-
-        update();
-
-    });
-
-};
-
-const stats = document.querySelector(".stats");
-
-let counterStarted = false;
-
-window.addEventListener("scroll", () => {
-
-    if (!stats) return;
-
-    const top = stats.getBoundingClientRect().top;
-
-    if (top < window.innerHeight - 120 && !counterStarted) {
-
-        counterStarted = true;
-
-        runCounter();
-
+  function closeMenu() {
+    if (mainNav) {
+      mainNav.classList.remove("open");
     }
 
-});
+    document.body.classList.remove("menu-open");
 
-/*=========================
-Reveal Animation
-=========================*/
+    if (menuToggle) {
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+  }
 
-const reveals = document.querySelectorAll(
-    ".section,.service-card,.why-box,.project-card,.testimonial-card,.faq-item"
-);
+  if (menuToggle && mainNav) {
 
-function reveal() {
+    menuToggle.addEventListener("click", function () {
 
-    reveals.forEach(item => {
+      const isOpen = mainNav.classList.toggle("open");
 
-        const top = item.getBoundingClientRect().top;
+      document.body.classList.toggle("menu-open", isOpen);
 
-        if (top < window.innerHeight - 100) {
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
 
-            item.classList.add("active");
-
-        }
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
 
     });
 
-}
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
 
-reveals.forEach(item => item.classList.add("reveal"));
+    document.addEventListener("click", function (event) {
+      const clickedInsideNav = mainNav.contains(event.target);
+      const clickedToggle = menuToggle.contains(event.target);
 
-window.addEventListener("scroll", reveal);
+      if (!clickedInsideNav && !clickedToggle) {
+        closeMenu();
+      }
+    });
 
-window.addEventListener("load", reveal);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
 
-/*=========================
-Back To Top
-=========================*/
+  }
 
-const topBtn = document.getElementById("topBtn");
 
-window.addEventListener("scroll", () => {
+  /* =====================================
+     3. STICKY HEADER
+  ===================================== */
 
-    if (window.scrollY > 400) {
+  const siteHeader = document.getElementById("siteHeader");
 
-        topBtn.style.display = "flex";
-
-    } else {
-
-        topBtn.style.display = "none";
-
+  function updateHeader() {
+    if (siteHeader) {
+      siteHeader.classList.toggle(
+        "scrolled",
+        window.scrollY > 50
+      );
     }
+  }
 
-});
+  window.addEventListener("scroll", updateHeader, {
+    passive: true
+  });
 
-topBtn.addEventListener("click", () => {
+  updateHeader();
 
-    window.scrollTo({
 
+  /* =====================================
+     4. BACK TO TOP
+  ===================================== */
+
+  const backToTop = document.getElementById("backToTop");
+
+  function updateBackToTop() {
+    if (backToTop) {
+      backToTop.classList.toggle(
+        "show",
+        window.scrollY > 400
+      );
+    }
+  }
+
+  window.addEventListener("scroll", updateBackToTop, {
+    passive: true
+  });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({
         top: 0,
-
         behavior: "smooth"
+      });
+    });
+  }
+
+  updateBackToTop();
+
+
+  /* =====================================
+     5. SCROLL REVEAL ANIMATION
+  ===================================== */
+
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -30px 0px"
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(function (element) {
+      element.classList.add("visible");
+    });
+
+  }
+
+
+  /* =====================================
+     6. ACTIVE NAVIGATION
+  ===================================== */
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
+  );
+
+  if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            const currentId = entry.target.getAttribute("id");
+
+            navLinks.forEach(function (link) {
+
+              const target = link.getAttribute("href");
+
+              link.classList.toggle(
+                "active",
+                target === "#" + currentId
+              );
+
+            });
+
+          }
+
+        });
+
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px"
+      }
+    );
+
+    sections.forEach(function (section) {
+      sectionObserver.observe(section);
+    });
+
+  }
+
+
+  /* =====================================
+     7. THANK YOU POPUP
+  ===================================== */
+
+  const thankYouPopup = document.getElementById("thankYouPopup");
+  const closeThankYou = document.getElementById("closeThankYou");
+  const thankYouOk = document.getElementById("thankYouOk");
+
+  function showThankYou() {
+
+    if (!thankYouPopup) return;
+
+    thankYouPopup.classList.add("show");
+    thankYouPopup.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+  }
+
+  function hideThankYou() {
+
+    if (!thankYouPopup) return;
+
+    thankYouPopup.classList.remove("show");
+    thankYouPopup.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+  }
+
+  if (closeThankYou) {
+    closeThankYou.addEventListener("click", hideThankYou);
+  }
+
+  if (thankYouOk) {
+    thankYouOk.addEventListener("click", hideThankYou);
+  }
+
+  if (thankYouPopup) {
+
+    thankYouPopup.addEventListener("click", function (event) {
+
+      if (event.target === thankYouPopup) {
+        hideThankYou();
+      }
 
     });
 
-});
+  }
 
-/*=========================
-Sticky Header
-=========================*/
+  document.addEventListener("keydown", function (event) {
 
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-
-        header.style.boxShadow = "0 10px 25px rgba(0,0,0,.15)";
-
-    } else {
-
-        header.style.boxShadow = "0 2px 15px rgba(0,0,0,.08)";
-
+    if (
+      event.key === "Escape" &&
+      thankYouPopup &&
+      thankYouPopup.classList.contains("show")
+    ) {
+      hideThankYou();
     }
 
-});
+  });
 
-/*=========================
-Thank You Popup
-=========================*/
 
-const popup = document.getElementById("thankYouPopup");
-const closePopup = document.getElementById("closePopup");
+  /* =====================================
+     8. AJAX FORM SUBMISSION
+     FORMspree integration
+  ===================================== */
 
-function showPopup() {
+  const forms = document.querySelectorAll(
+    "#quoteForm, #contactForm"
+  );
 
-    popup.style.display = "flex";
+  forms.forEach(function (form) {
 
-}
+    form.addEventListener("submit", async function (event) {
 
-function hidePopup() {
+      event.preventDefault();
 
-    popup.style.display = "none";
+      const submitButton = form.querySelector(
+        'button[type="submit"]'
+      );
 
-}
+      if (!submitButton) return;
 
-closePopup.addEventListener("click", hidePopup);
+      if (submitButton.disabled) return;
 
-window.addEventListener("click", e => {
+      const originalHTML = submitButton.innerHTML;
 
-    if (e.target === popup) {
+      submitButton.disabled = true;
 
-        hidePopup();
+      submitButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> SENDING...';
 
-    }
+      try {
 
-});
+        const formData = new FormData(form);
 
-/*=========================
-AJAX Formspree
-=========================*/
+        const response = await fetch(form.action, {
 
-async function submitForm(form) {
+          method: "POST",
 
-    const formData = new FormData(form);
+          body: formData,
 
-    try {
+          headers: {
+            "Accept": "application/json"
+          }
 
-        const response = await fetch(
-            "https://formspree.io/f/mgojzbda",
-            {
-                method: "POST",
-                body: formData,
-                headers: {
-                    "Accept": "application/json"
-                }
-            }
-        );
+        });
 
         if (response.ok) {
 
-            form.reset();
+          form.reset();
 
-            showPopup();
+          showThankYou();
 
         } else {
 
-            alert("Unable to submit. Please try again.");
+          let errorMessage = "Unable to submit your enquiry. Please try again.";
+
+          try {
+
+            const result = await response.json();
+
+            if (result.errors && result.errors.length) {
+              errorMessage = result.errors
+                .map(function (error) {
+                  return error.message;
+                })
+                .join("\n");
+            }
+
+          } catch (error) {
+            // Keep the default error message
+          }
+
+          alert(errorMessage);
 
         }
 
-    } catch (error) {
+      } catch (error) {
 
-        alert("Network error. Please try again.");
+        console.error("Form submission error:", error);
 
-    }
+        alert(
+          "Network error. Please check your internet connection and try again."
+        );
 
-}
+      } finally {
 
-const quoteForm = document.getElementById("quoteForm");
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalHTML;
 
-if (quoteForm) {
-
-    quoteForm.addEventListener("submit", function (e) {
-
-        e.preventDefault();
-
-        submitForm(this);
+      }
 
     });
 
-}
+  });
 
-const contactForm = document.getElementById("contactForm");
 
-if (contactForm) {
+  /* =====================================
+     9. CURRENT YEAR
+  ===================================== */
 
-    contactForm.addEventListener("submit", function (e) {
+  const currentYear = document.getElementById("currentYear");
 
-        e.preventDefault();
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+  }
 
-        submitForm(this);
+
+  /* =====================================
+     10. SMOOTH ANCHOR NAVIGATION
+  ===================================== */
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const targetElement = document.querySelector(targetId);
+
+      if (targetElement) {
+
+        event.preventDefault();
+
+        targetElement.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      }
+
+    });
+
+  });
+
+
+  /* =====================================
+     11. IMAGE ERROR HANDLING
+  ===================================== */
+
+  document.querySelectorAll("img").forEach(function (image) {
+
+    image.addEventListener("error", function () {
+
+      console.warn(
+        "Image could not be loaded:",
+        image.getAttribute("src")
+      );
 
     });
 
-}
+  });
 
-/*=========================
-Smooth Active Navigation
-=========================*/
 
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 120;
-
-        if (pageYOffset >= sectionTop) {
-
-            current = section.getAttribute("id");
-
-        }
-
-    });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
+  console.log(
+    "Skyline Nexus Construction & Earthmovers website loaded successfully."
+  );
 
 });
-
-console.log("Skyline Construction And Earth Movers Loaded Successfully");
